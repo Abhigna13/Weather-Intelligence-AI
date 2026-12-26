@@ -113,5 +113,11 @@
             "source": "Project Knowledge Base",
             "model": "RandomForestRegressor"
         }
+    },
+    {
+        "user_query": "What is weather forecasting?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
     }
 ]

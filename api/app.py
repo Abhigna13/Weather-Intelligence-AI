@@ -1001,6 +1001,7 @@ def research_assistant(data: ResearchRequest):
                 detail="Research query cannot be empty."
             )
 
+        from api.agent.weather_agent import run_weather_agent
         result = run_weather_agent(query)
 
         return {
@@ -1206,3 +1207,4 @@ def research_assistant_page():
             "research-assistant.html"
         )
     )
+

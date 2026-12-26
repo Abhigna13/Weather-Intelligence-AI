@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import pickle
 import requests
 
@@ -40,7 +40,7 @@ def load_semantic_model():
     model = SentenceTransformer(MODEL_NAME)
 
     print(
-        f"✓ Embedding model loaded: {MODEL_NAME}"
+        f"? Embedding model loaded: {MODEL_NAME}"
     )
 
     return model
@@ -82,12 +82,12 @@ def load_rag_components():
     # Load embedding model
     model = load_semantic_model()
 
-    print("✓ Semantic FAISS vector store loaded")
+    print("? Semantic FAISS vector store loaded")
     print(
-        f"✓ Knowledge chunks: {len(chunks)}"
+        f"? Knowledge chunks: {len(chunks)}"
     )
     print(
-        f"✓ Embedding dimension: {index.d}"
+        f"? Embedding dimension: {index.d}"
     )
 
     return index, chunks, model
@@ -151,40 +151,29 @@ def retrieve_context(query, top_k=3):
 
 
 # ============================================================
-# GENERATE ANSWER USING OLLAMA
+# GENERATE ANSWER USING GROQ
 # ============================================================
 
 def generate_llm_answer(query, context):
 
-    # Context may contain both RAG knowledge
-    # and previous agent memory.
-    context_text = "\n\n".join(context)
+    import os
+    from groq import Groq
 
-    # Keep local LLM prompt lightweight.
-    context_text = context_text[:10000]
+    context_text = "\n\n".join(context)[:10000]
 
     prompt = f"""
 You are Weather Intelligence AI, a weather and climate research assistant.
 
-Answer the user's question using the provided context.
+Answer using the provided context.
 
 IMPORTANT:
-- The context contains Weather Knowledge Base information.
-- The context may also contain Previous Agent Interactions.
-- Previous Agent Interactions represent real earlier interactions with this AI Agent.
-- If the user asks what was mentioned, said, discussed, or answered earlier,
-  use the Previous Agent Interactions.
-- Do NOT say that the conversation just started when previous interactions
-  are provided.
+- Use previous agent interactions when asked about earlier discussions.
 - Do not invent facts.
-- If the requested information cannot be found in the provided context,
-  clearly say that it is not available.
-- Keep the answer concise and accurate.
+- If information is unavailable in context, clearly say so.
+- Keep answers concise and accurate.
 
 PROVIDED CONTEXT:
-============================================================
 {context_text}
-============================================================
 
 USER QUESTION:
 {query}
@@ -193,64 +182,32 @@ ANSWER:
 """
 
     try:
+        api_key = os.getenv("GROQ_API_KEY")
 
-        response = requests.post(
-            "http://127.0.0.1:11434/api/generate",
-            json={
-                "model": "llama3.2:3b",
-                "prompt": prompt,
-                "stream": False,
-                "options": {
-                    "temperature": 0,
-                    "num_predict": 128
-                },
-                "keep_alive": "5m"
-            },
-            timeout=300
-        )
-
-        response.raise_for_status()
-
-        data = response.json()
-
-        answer = data.get(
-            "response",
-            ""
-        ).strip()
-
-        if not answer:
-
-            print(
-                "\nOllama returned an empty response."
-            )
-
+        if not api_key:
+            print("GROQ_API_KEY is missing.")
             return None
 
-        return answer
+        client = Groq(api_key=api_key)
 
-    except requests.exceptions.Timeout:
-
-        print(
-            "\nOllama API Error: "
-            "Generation timed out."
+        response = client.chat.completions.create(
+            model="openai/gpt-oss-20b",
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0,
+            max_tokens=256,
+            timeout=60
         )
 
-        return None
+        answer = response.choices[0].message.content
 
-    except requests.exceptions.RequestException as error:
+        if not answer:
+            print("Groq returned an empty response.")
+            return None
 
-        print(
-            f"\nOllama API Error: {error}"
-        )
-
-        return None
+        return answer.strip()
 
     except Exception as error:
-
-        print(
-            f"\nLLM Error: {error}"
-        )
-
+        print(f"Groq API Error: {error}")
         return None
 
 
@@ -308,7 +265,7 @@ def ask_weather_ai(query):
 
         return (
             "Unable to generate an answer "
-            "using the local LLM."
+            "using the cloud LLM."
         )
 
     print(
