@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException
+from api.agent.weather_agent import run_weather_agent
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from api.model_loader import load_model, load_features
