@@ -1,195 +1,79 @@
+
 from pathlib import Path
 import pickle
-import requests
+import os
 
 import faiss
 import numpy as np
-from sentence_transformers import SentenceTransformer
+from groq import Groq
 
-
-# ============================================================
-# PATHS
-# ============================================================
 
 RAG_ROOT = Path(__file__).resolve().parent
-
 VECTOR_STORE_DIR = RAG_ROOT / "vector_store"
 
-# New semantic vector store
-SEMANTIC_INDEX_PATH = VECTOR_STORE_DIR / "semantic_faiss.index"
-SEMANTIC_CHUNKS_PATH = VECTOR_STORE_DIR / "semantic_chunks.pkl"
-EMBEDDING_MODEL_PATH = VECTOR_STORE_DIR / "embedding_model.txt"
+INDEX_PATH = VECTOR_STORE_DIR / "weather_faiss.index"
+CHUNKS_PATH = VECTOR_STORE_DIR / "weather_chunks.pkl"
+VECTORIZER_PATH = VECTOR_STORE_DIR / "tfidf_vectorizer.pkl"
 
-# Existing TF-IDF vector store
-TFIDF_INDEX_PATH = VECTOR_STORE_DIR / "weather_faiss.index"
-TFIDF_CHUNKS_PATH = VECTOR_STORE_DIR / "weather_chunks.pkl"
-TFIDF_VECTORIZER_PATH = VECTOR_STORE_DIR / "tfidf_vectorizer.pkl"
-
-
-# ============================================================
-# SEMANTIC EMBEDDING MODEL
-# ============================================================
-
-MODEL_NAME = "all-MiniLM-L6-v2"
-
-
-def load_semantic_model():
-
-    print("Loading semantic embedding model...")
-
-    model = SentenceTransformer(MODEL_NAME)
-
-    print(
-        f"? Embedding model loaded: {MODEL_NAME}"
-    )
-
-    return model
-
-
-# ============================================================
-# LOAD SEMANTIC RAG COMPONENTS
-# ============================================================
 
 def load_rag_components():
+    print("Loading TF-IDF RAG Knowledge Base...")
 
-    print("Loading Semantic RAG Knowledge Base...")
+    index = faiss.read_index(str(INDEX_PATH))
 
-    if not SEMANTIC_INDEX_PATH.exists():
-        raise FileNotFoundError(
-            f"Semantic FAISS index not found:\n"
-            f"{SEMANTIC_INDEX_PATH}"
-        )
-
-    if not SEMANTIC_CHUNKS_PATH.exists():
-        raise FileNotFoundError(
-            f"Semantic chunks file not found:\n"
-            f"{SEMANTIC_CHUNKS_PATH}"
-        )
-
-    # Load semantic FAISS index
-    index = faiss.read_index(
-        str(SEMANTIC_INDEX_PATH)
-    )
-
-    # Load knowledge chunks
-    with open(
-        SEMANTIC_CHUNKS_PATH,
-        "rb"
-    ) as file:
-
+    with open(CHUNKS_PATH, "rb") as file:
         chunks = pickle.load(file)
 
-    # Load embedding model
-    model = load_semantic_model()
+    with open(VECTORIZER_PATH, "rb") as file:
+        vectorizer = pickle.load(file)
 
-    print("? Semantic FAISS vector store loaded")
-    print(
-        f"? Knowledge chunks: {len(chunks)}"
-    )
-    print(
-        f"? Embedding dimension: {index.d}"
-    )
+    print(f"TF-IDF FAISS loaded: {len(chunks)} chunks")
+    return index, chunks, vectorizer
 
-    return index, chunks, model
-
-
-# ============================================================
-# SEMANTIC RETRIEVAL
-# ============================================================
 
 def retrieve_context(query, top_k=3):
+    index, chunks, vectorizer = load_rag_components()
 
-    index, chunks, model = (
-        load_rag_components()
-    )
+    query_vector = vectorizer.transform([query]).toarray()
+    query_vector = query_vector.astype(np.float32)
 
-    # Convert user query into semantic embedding
-    query_embedding = model.encode(
-        [query],
-        convert_to_numpy=True
-    )
+    faiss.normalize_L2(query_vector)
 
-    query_embedding = (
-        query_embedding
-        .astype(np.float32)
-    )
-
-    # Normalize embeddings for cosine similarity
-    faiss.normalize_L2(
-        query_embedding
-    )
-
-    # Search semantic FAISS index
-    scores, indices = index.search(
-        query_embedding,
-        top_k
-    )
+    scores, indices = index.search(query_vector, top_k)
 
     retrieved_chunks = []
 
-    print("\nSEMANTIC RAG RETRIEVAL")
-
-    for rank, (score, index_id) in enumerate(
-        zip(scores[0], indices[0]),
-        start=1
-    ):
-
-        if index_id < 0 or index_id >= len(chunks):
-            continue
-
-        chunk = chunks[index_id]
-
-        print(
-            f"Result {rank} | "
-            f"Semantic Similarity Score: "
-            f"{score:.4f}"
-        )
-
-        retrieved_chunks.append(chunk)
+    for score, index_id in zip(scores[0], indices[0]):
+        if 0 <= index_id < len(chunks) and score > 0:
+            retrieved_chunks.append(chunks[index_id])
 
     return retrieved_chunks
 
 
-# ============================================================
-# GENERATE ANSWER USING GROQ
-# ============================================================
-
 def generate_llm_answer(query, context):
+    api_key = os.getenv("GROQ_API_KEY")
 
-    import os
-    from groq import Groq
+    if not api_key:
+        print("GROQ_API_KEY is missing.")
+        return None
 
     context_text = "\n\n".join(context)[:10000]
 
     prompt = f"""
 You are Weather Intelligence AI, a weather and climate research assistant.
-
 Answer using the provided context.
+Do not invent facts. If information is unavailable, say so.
+Keep answers concise and accurate.
 
-IMPORTANT:
-- Use previous agent interactions when asked about earlier discussions.
-- Do not invent facts.
-- If information is unavailable in context, clearly say so.
-- Keep answers concise and accurate.
-
-PROVIDED CONTEXT:
+CONTEXT:
 {context_text}
 
-USER QUESTION:
+QUESTION:
 {query}
-
-ANSWER:
 """
 
     try:
-        api_key = os.getenv("GROQ_API_KEY")
-
-        if not api_key:
-            print("GROQ_API_KEY is missing.")
-            return None
-
         client = Groq(api_key=api_key)
-
         response = client.chat.completions.create(
             model="openai/gpt-oss-20b",
             messages=[{"role": "user", "content": prompt}],
@@ -199,110 +83,22 @@ ANSWER:
         )
 
         answer = response.choices[0].message.content
-
-        if not answer:
-            print("Groq returned an empty response.")
-            return None
-
-        return answer.strip()
+        return answer.strip() if answer else None
 
     except Exception as error:
         print(f"Groq API Error: {error}")
         return None
 
 
-# ============================================================
-# MAIN RAG + LLM ASSISTANT
-# ============================================================
-
 def ask_weather_ai(query):
-
-    print(
-        "\n" + "=" * 60
-    )
-
-    print(
-        "WEATHER INTELLIGENCE AI"
-    )
-
-    print(
-        "=" * 60
-    )
-
-    print(
-        f"\nUser Question: {query}"
-    )
-
-    # Retrieve relevant knowledge
-    context = retrieve_context(
-        query,
-        top_k=3
-    )
+    context = retrieve_context(query)
 
     if not context:
+        return "I couldn't find relevant information in the weather knowledge base."
 
-        print(
-            "\nNo relevant knowledge found."
-        )
+    answer = generate_llm_answer(query, context)
 
-        return (
-            "I could not find relevant information "
-            "in the Weather Knowledge Base."
-        )
+    if answer:
+        return answer
 
-    # Generate answer using Llama
-    print(
-        "\nGenerating answer using "
-        "Llama 3.2 3B..."
-    )
-
-    answer = generate_llm_answer(
-        query,
-        context
-    )
-
-    if answer is None:
-
-        return (
-            "Unable to generate an answer "
-            "using the cloud LLM."
-        )
-
-    print(
-        "\nRAG + LLM ANSWER"
-    )
-
-    print(
-        "-" * 60
-    )
-
-    print(answer)
-
-    print(
-        "-" * 60
-    )
-
-    return answer
-
-
-# ============================================================
-# TEST
-# ============================================================
-
-if __name__ == "__main__":
-
-    question = input(
-        "\nAsk Weather Intelligence AI: "
-    ).strip()
-
-    if question:
-
-        ask_weather_ai(
-            question
-        )
-
-    else:
-
-        print(
-            "Please enter a question."
-        )
+    return "The research assistant could not generate an answer. Please try again."
