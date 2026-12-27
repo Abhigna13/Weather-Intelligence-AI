@@ -11,9 +11,7 @@ from sentence_transformers import SentenceTransformer
 # PATHS
 # ============================================================
 
-RAG_ROOT = Path(
-    r"C:\Users\HP\Documents\Weather-Intelligence-AI\api\rag"
-)
+RAG_ROOT = Path(__file__).resolve().parents[1]
 
 DOCUMENT_PATH = (
     RAG_ROOT
@@ -35,6 +33,13 @@ SEMANTIC_INDEX_PATH = (
 SEMANTIC_CHUNKS_PATH = (
     VECTOR_STORE_DIR
     / "semantic_chunks.pkl"
+)
+
+METADATA_PATH = VECTOR_STORE_DIR / "semantic_metadata.pkl"
+
+SEMANTIC_METADATA_PATH = (
+    VECTOR_STORE_DIR
+    / "semantic_metadata.pkl"
 )
 
 EMBEDDING_MODEL_PATH = (
@@ -252,6 +257,29 @@ with open(
         chunks,
         file
     )
+
+metadata = [
+    {
+        "source": DOCUMENT_PATH.name,
+        "chunk_id": i + 1,
+        "section": chunk.splitlines()[0]
+    }
+    for i, chunk in enumerate(chunks)
+]
+
+with open(
+    SEMANTIC_METADATA_PATH,
+    "wb"
+) as file:
+
+    pickle.dump(
+        metadata,
+        file
+    )
+
+print(
+    f"Metadata file: {SEMANTIC_METADATA_PATH}"
+)
 
 EMBEDDING_MODEL_PATH.write_text(
     MODEL_NAME,

@@ -88,11 +88,6 @@ def prediction_node(state: FullWeatherState):
 
     result = mcp_predict_temperature(values)
 
-    try:
-        result = ast.literal_eval(result)
-    except (ValueError, SyntaxError):
-        pass
-
     return {
         "answer": result
     }

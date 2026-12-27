@@ -1,10 +1,13 @@
 from fastapi import FastAPI, HTTPException
 from api.agent.weather_agent import run_weather_agent
+from api.agent.full_weather_agent import ask_full_weather_ai
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from api.model_loader import load_model, load_features
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+from api.agent.analytical_satellite_agent import run_analytical_workflow
+from api.rag.langchain_rag import ask_weather_ai_with_sources
 
 import pandas as pd
 import json
@@ -1043,7 +1046,7 @@ def research_langchain(data: ResearchRequest):
                 detail="Research query cannot be empty."
             )
 
-        result = langchain_research(query)
+        result = ask_weather_ai_with_sources(query)
 
         return {
             "success": True,

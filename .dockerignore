@@ -1,7 +1,5 @@
-venv/
-.venv/
-__pycache__/
-*.pyc
-.git/
-.github/
-.ipynb_checkpoints/
+.env
+.env.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

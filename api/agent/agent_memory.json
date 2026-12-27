@@ -119,5 +119,309 @@
         "response": {
             "answer": "Unable to generate an answer using the local LLM."
         }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "What is retrieval augmented generation in weather intelligence?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "What is retrieval augmented generation in weather intelligence?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "What is RAG?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "What is RAG?",
+        "response": {
+            "answer": "Unable to generate an answer using the local LLM."
+        }
+    },
+    {
+        "user_query": "What is RAG?",
+        "response": {
+            "answer": "**RAG (Retrieval‑Augmented Generation)** is a technique that combines information retrieval with language generation. A user query is first turned into a vector representation, then relevant content is fetched from a vector store, and the retrieved context is supplied to a language model so it can generate a grounded, knowledge‑based answer."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "**RAG (Retrieval‑Augmented Generation)** is a technique that combines information retrieval with language generation. A user query is first transformed into a vector representation, then relevant content is fetched from a vector store, and the retrieved context is supplied to a language model so it can generate a grounded, knowledge‑based answer. In the weather domain, a Weather RAG Assistant uses this approach to answer questions about weather concepts, forecasting methods, model evaluation, satellite analysis, and climate decision support."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "**RAG (Retrieval‑Augmented Generation)** is a technique that combines information retrieval with language generation. A user query is first transformed into a vector representation, relevant content is fetched from a vector store, and the retrieved context is supplied to a language model so it can generate a grounded, knowledge‑based answer. In the weather domain, a Weather RAG Assistant uses this approach to answer questions about weather concepts, forecasting methods, model evaluation, satellite analysis, and climate decision support."
+        }
+    },
+    {
+        "user_query": "What is retrieval augmented generation in weather intelligence?",
+        "response": {
+            "answer": "**Retrieval‑Augmented Generation (RAG)** is a technique that combines information retrieval with language generation. In a weather‑intelligence context, a user query is first transformed into a vector representation; relevant content is then fetched from the Weather Knowledge Base (or other vector store). The retrieved material is supplied to the local Llama 3.2 model, which generates a grounded, knowledge‑based answer. This allows the system to answer questions about weather concepts, forecasting methods, model evaluation, satellite analysis, and climate decision support with up‑to‑date, domain‑specific information rather than relying solely on the model’s internal memorization."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "**RAG (Retrieval‑Augmented Generation)** is a technique that combines information retrieval with language generation. A user query is first converted into a vector representation, then relevant content is fetched from a vector store (e.g., a weather knowledge base). The retrieved context is supplied to a language model, which generates a grounded, knowledge‑based answer. In the weather‑intelligence domain, a Weather RAG Assistant uses this approach to answer questions about weather concepts, forecasting methods, model evaluation, satellite analysis, and climate decision support."
+        }
+    },
+    {
+        "user_query": "What is retrieval augmented generation in weather intelligence?",
+        "response": {
+            "answer": "**Retrieval‑Augmented Generation (RAG) in weather intelligence** is a technique that couples information retrieval with language generation to produce grounded, domain‑specific answers.\n\n1. **Query vectorisation** – The user’s question is transformed into a vector representation.  \n2. **Relevant knowledge retrieval** – This vector is used to search a weather‑focused vector store (the Weather Knowledge Base) and fetch the most relevant documents or excerpts.  \n3. **Context‑aware generation** – The retrieved content is supplied to the local Llama 3.2 model, which then generates a response that is anchored in the retrieved information rather than relying solely on the model’s internal memorisation.\n\nIn the weather‑intelligence project, RAG enables the system to answer questions about weather concepts, forecasting methods, model evaluation, satellite image analysis, and climate decision support with up‑to‑date, accurate, and explainable information."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a technique that combines information retrieval with language generation:\n\n1. **Query vectorisation** – The user’s question is transformed into a vector representation.  \n2. **Relevant knowledge retrieval** – The vector is used to search a vector store (e.g., the Weather Knowledge Base) and fetch the most relevant documents or excerpts.  \n3. **Context‑aware generation** – The retrieved content is supplied to a language model, which then generates a response that is grounded in the retrieved information rather than relying solely on the model’s internal memorisation.\n\nIn the weather‑intelligence domain, a Weather RAG Assistant uses this workflow to answer questions about weather concepts, forecasting methods, model evaluation, satellite analysis, and climate decision support with up‑to‑date, domain‑specific information."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a technique that combines information retrieval with language generation:\n\n1. **Query vectorisation** – The user’s question is transformed into a vector representation.  \n2. **Relevant knowledge retrieval** – The vector is used to search a vector store (e.g., the Weather Knowledge Base) and fetch the most relevant documents or excerpts.  \n3. **Context‑aware generation** – The retrieved content is supplied to a language model, which then generates a response that is grounded in the retrieved information rather than relying solely on the model’s internal memorisation.\n\nIn the weather‑intelligence domain, a Weather RAG Assistant uses this workflow to answer questions about weather concepts, forecasting methods, model evaluation, satellite analysis, and climate decision support with up‑to‑date, domain‑specific information."
+        }
+    },
+    {
+        "user_query": "What is retrieval augmented generation in weather intelligence?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG) in Weather Intelligence  \n\n**Retrieval‑Augmented Generation (RAG)** is a technique that couples an information‑retrieval step with a language‑generation step to produce answers that are grounded in up‑to‑date, domain‑specific knowledge.\n\n### How RAG works in the Weather Intelligence platform  \n\n| Step | Description |\n|------|-------------|\n| **1. Query vectorisation** | The user’s natural‑language question is transformed into a dense vector representation (embedding). |\n| **2. Knowledge retrieval** | The vector is used to search the **Weather Knowledge Base** (a vector store containing weather‑related documents, research papers, model documentation, etc.). The most relevant passages are fetched. |\n| **3. Context‑aware generation** | The retrieved passages are supplied as context to the local **Llama 3.2** language model. The model then generates a response that incorporates the retrieved information rather than relying solely on its internal memorisation. |\n| **4. Grounded answer** | The final answer is therefore anchored in the latest, verified weather‑intelligence content, improving factual accuracy and relevance. |\n\n### Why RAG is valuable for weather intelligence  \n\n- **Domain grounding:** Answers are based on the curated Weather Knowledge Base, ensuring they reflect the project’s specific terminology, model details (e.g., RandomForestRegressor for temperature prediction), and evaluation metrics.  \n- **Up‑to‑date information:** New research, data releases, or model updates can be added to the knowledge base without retraining the language model.  \n- **Explainability:** Because the retrieved passages are visible, users can see the source of the information that informed the answer.  \n\n> **Note:** RAG in this project is"
+        }
+    },
+    {
+        "user_query": "Explain how Random Forest can be used for weather prediction.",
+        "response": {
+            "answer": "## How Random Forest Is Used for Weather Prediction in the Project  \n\n### 1. What a Random Forest Does  \n- **Ensemble of decision trees** – A Random Forest builds many decision‑tree learners on boot‑strapped subsets of the training data and averages their predictions (for regression).  \n- **Captures non‑linear relationships** – Each tree can split on different weather variables, allowing the ensemble to model complex interactions (e.g., how humidity and wind speed together affect temperature).  \n- **Reduces over‑fitting** – By averaging many trees, the variance of the model is lowered while keeping bias modest, which is important for noisy meteorological data.\n\n### 2. Data Used in the Deployed System  \n| Aspect | Detail (project‑specific) |\n|--------|---------------------------|\n| **Model class** | `RandomForestRegressor` (scikit‑learn) |\n| **Target variable** | Air temperature (°C) |\n| **Input features** | 13 weather parameters (exact list not disclosed in the knowledge base) |\n| **Training data** | Historical observations of the 13 parameters together with measured temperature (historical meteorological records). |\n| **Pre‑processing** | Standard steps such as handling missing values and scaling are applied, but the exact pipeline is not described in the project knowledge. |\n\n### 3. Model Development Workflow (as implemented)  \n\n1. **Collect historical weather records** – Each record contains the 13 input parameters and the observed temperature.  \n2."
+        }
+    },
+    {
+        "user_query": "What is retrieval augmented generation in weather intelligence?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG) in Weather Intelligence  \n\n**Retrieval‑Augmented Generation (RAG)** is a technique that couples an information‑retrieval step with a language‑generation step so that the final answer is grounded in up‑to‑date, domain‑specific knowledge rather than relying solely on the language model’s internal memorisation.\n\n### How RAG works in the Weather Intelligence platform  \n\n| Step | Description |\n|------|-------------|\n| **1. Query vectorisation** | The user’s natural‑language question is transformed into a dense vector (embedding). |\n| **2. Knowledge retrieval** | The vector is used to search the **Weather Knowledge Base** – a vector store that contains weather‑related documents, research papers, model documentation, and other curated content. The most relevant passages are fetched. |\n| **3. Context‑aware generation** | The retrieved passages are supplied as context to the local **Llama 3.2** language model. The model generates a response that incorporates this retrieved information. |\n| **4. Grounded answer** | The answer is therefore anchored in verified weather‑intelligence content, improving factual accuracy and relevance. |\n\n### Why RAG is valuable for weather intelligence  \n\n- **Domain grounding** – Answers are based on the curated Weather Knowledge Base, ensuring they reflect the project’s specific terminology, model details (e.g., the use of `RandomForestRegressor` for temperature prediction), and evaluation metrics.  \n- **Up‑to‑date information** – New research, data releases, or model updates can be added to the knowledge base without retraining the language model.  \n- **Explainability** – The retrieved passages can be shown to the user, allowing them to see the source of the information that informed the answer.  \n\n> **Note:** The RAG workflow described above is the implemented capability of the Weather Intelligence system; any additional functionalities not mentioned in the project knowledge are not assumed to exist."
+        }
+    },
+    {
+        "user_query": "Which machine learning model is used for temperature prediction in this project?",
+        "response": {
+            "answer": "The primary machine learning model used for temperature prediction in the deployed Weather Intelligence AI application is RandomForestRegressor.",
+            "source": "Project Knowledge Base",
+            "model": "RandomForestRegressor"
+        }
+    },
+    {
+        "user_query": "Explain how Random Forest can be used for weather prediction.",
+        "response": {
+            "answer": "## How Random Forest Is Used for Weather Prediction in the Project  \n\n### 1. What a Random Forest Does  \n- **Ensemble of decision trees** – `RandomForestRegressor` builds many decision‑tree learners on boot‑strapped subsets of the training data and averages their predictions (regression).  \n- **Captures non‑linear relationships** – Each tree can split on different weather variables, allowing the ensemble to model complex interactions (e.g., how humidity together with wind speed influences temperature).  \n- **Reduces over‑fitting** – By averaging many trees, variance is lowered while keeping bias modest, which is important for noisy meteorological data.\n\n### 2. Data Used in the Deployed System  \n\n| Aspect | Detail (project‑specific) |\n|--------|---------------------------|\n| **Model class** | `RandomForestRegressor` (scikit‑learn) |\n| **Target variable** | Air temperature (°C) |\n| **Input features** | 13 weather parameters (the exact list is not disclosed in the knowledge base) |\n| **Training data** | Historical observations that contain the 13 input parameters together with the measured temperature. |\n| **Pre‑processing** | Standard steps such as handling missing values and scaling are applied, but the exact pipeline is not described in the project knowledge. |\n\n### 3. Model Development & Prediction Workflow  \n\n1. **Collect historical records** – Each record includes the 13 input parameters and the observed temperature.  \n2. **Split the data** – A training set is used to fit the Random Forest, and a hold‑out set is kept for evaluation.  \n3. **Train the Random Forest** – The algorithm creates many decision trees on random subsets of the data and features, then stores the ensemble.  \n4. **Validate the model** – Evaluation on the hold‑out set yields the following metrics (research phase):  \n   - MAE: **1.2231 °C**  \n   - MSE: **2.8100**  \n   - RMSE: **1.6763 °C**  \n   - R²: **96.94 %**  \n   The deployed API reports very similar performance:  \n   - MAE: **1.2434 °C**  \n   - MSE: **3.0012**  \n   - RMSE: **1.7324 °C**  \n   - R²: **96.73 %**  \n5. **Deploy via FastAPI** – The trained `RandomForestRegressor` is exposed through a FastAPI endpoint that accepts the 13 weather parameters and returns a temperature prediction.  \n6. **Make a prediction** – When a user (or another system) calls the endpoint, the model receives the 13 inputs, each tree in the forest produces a temperature estimate, and the final prediction is the average of all tree outputs.\n\n### 4. Why Random Forest Is Suitable for This Task  \n\n| Reason | Explanation |\n|--------|-------------|\n| **Non‑linear modeling** | Weather processes are highly non‑linear; Random Forest can capture interactions without explicit feature engineering. |\n| **Robustness to noisy data** | Meteorological observations often contain measurement error; the ensemble reduces sensitivity to outliers. |\n| **Interpretability** | Feature importance can be extracted to understand which of the 13 parameters most influence temperature predictions. |\n| **Strong empirical performance** | The reported R² > 96 % and low MAE/RMSE demonstrate that the model predicts temperature with high accuracy on the project’s data. |\n\n### 5. Missing Details  \n\n- The **exact list of the 13 weather parameters** used as inputs is not provided in the project knowledge base.  \n- Specific **hyper‑parameter settings** (e.g., number of trees, max depth) are not disclosed.  \n\n---  \n\n**In summary**, the project uses a scikit‑learn `RandomForestRegressor` trained on 13 historical weather variables to predict air temperature. The ensemble approach captures complex, non‑linear relationships, delivers high accuracy (MAE ≈ 1.2 °C, R² ≈ 97 %), and is served through a FastAPI endpoint for real‑time temperature forecasts."
+        }
+    },
+    {
+        "user_query": "Which model is used for deployed temperature prediction? Give research and deployed metrics separately.",
+        "response": {
+            "answer": "The primary machine learning model used for temperature prediction in the deployed Weather Intelligence AI application is RandomForestRegressor.",
+            "source": "Project Knowledge Base",
+            "model": "RandomForestRegressor"
+        }
+    },
+    {
+        "user_query": "Which machine learning model is used for temperature prediction? Explain with the research and deployed evaluation metrics.",
+        "response": {
+            "answer": "## Machine‑Learning Model Used for Temperature Prediction  \n\n**Model:** `RandomForestRegressor` (scikit‑learn)  \n\nThe deployed Weather Intelligence AI application predicts air temperature by feeding the 13 required weather parameters to a trained **Random Forest regression** model.\n\n---\n\n## Evaluation Metrics  \n\n### 1. Research (development) phase  \n\n| Metric | Value |\n|--------|-------|\n| **Mean Absolute Error (MAE)** | **1.2231 °C** |\n| **Mean Squared Error (MSE)** | **2.8100** |\n| **Root Mean Squared Error (RMSE)** | **1.6763 °C** |\n| **R² (coefficient of determination)** | **96.94 %** |\n\nThese numbers were obtained during model development and validation on historical weather data.\n\n### 2. Deployed (production) phase  \n\n| Metric | Value |\n|--------|-------|\n| **Mean Absolute Error (MAE)** | **1.2434 °C** |\n| **Mean Squared Error (MSE)** | **3.0012** |\n| **Root Mean Squared Error (RMSE)** | **1.7324 °C** |\n| **R² (coefficient of determination)** | **96.73 %** |\n\nThe deployed API reports performance that is very close to the research results, confirming that the model retains high accuracy in production.\n\n---\n\n## Summary  \n\n- The temperature‑prediction service relies on a **RandomForestRegressor** trained on the 13 specified weather inputs.  \n- Research evaluation shows MAE ≈ 1.22 °C, RMSE ≈ 1.68 °C, and R² ≈ 96.9 %.  \n- Deployed evaluation shows MAE ≈ 1.24 °C, RMSE ≈ 1.73 °C, and R² ≈ 96.7 %.  \n\nNo additional model details (e.g., hyper‑parameters, exact feature list) are provided in the project knowledge base."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a technique that combines two steps:\n\n1. **Information Retrieval** – The user’s query is transformed into a dense vector (embedding) and used to search a **vector store** that contains curated weather‑related documents, research papers, model documentation, and other domain‑specific content.\n\n2. **Context‑Aware Generation** – The most relevant passages retrieved in step 1 are supplied as context to a language model (e.g., Llama 3.2). The model then generates an answer that is grounded in the retrieved material rather than relying solely on its internal knowledge.\n\n### Why RAG is used in the Weather Intelligence platform\n- **Domain grounding:** Answers are anchored in the curated Weather Knowledge Base, ensuring they reflect the project’s specific terminology, models, and evaluation metrics.  \n- **Up‑to‑date information:** New research or data can be added to the knowledge base without retraining the language model.  \n- **Explainability:** The retrieved passages can be shown to the user, allowing them to see the source of the information that informed the answer.\n\n> **Note:** The description above reflects the RAG capability that is explicitly documented in the project knowledge. No additional RAG‑related features are assumed beyond this."
+        }
+    },
+    {
+        "user_query": "Which language model generates answers in the Weather Research Assistant RAG workflow?",
+        "response": {
+            "answer": "## Answer\n\nThe project knowledge base describes the **Retrieval‑Augmented Generation (RAG)** workflow (see item 18), but it does **not specify which language model** is used to generate the final answers.  \n\n**Therefore, the name of the language model employed in the Weather Research Assistant RAG workflow is unavailable in the current project knowledge.**"
+        }
+    },
+    {
+        "user_query": "Which language model generates the final answers in the Weather Research Assistant, and which model creates the embeddings?",
+        "response": {
+            "answer": "## Language Model for Answer Generation  \n\n- **Model:** `openai/gpt-oss-120b`  \n- **Accessed via:** Groq API client  \n\nThis model is the **final‑answer generator** in the Weather Research Assistant’s Retrieval‑Augmented Generation (RAG) workflow.\n\n---\n\n## Model for Embedding Creation  \n\n- **Model:** `all-MiniLM-L6-v2`  \n\nThis semantic embedding model is used to **create vector embeddings of the knowledge‑base documents** for FAISS‑based retrieval in the RAG pipeline.  \n\n---  \n\n*Both model names and their roles are explicitly documented in the project knowledge base.*"
+        }
+    },
+    {
+        "user_query": "What is RAG?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a two‑step technique that couples information retrieval with language‑model generation:\n\n1. **Retrieval** – The user’s query is transformed into a dense vector (embedding) using the **all‑MiniLM‑L6‑v2** model. This embedding is used to search a FAISS vector store that holds the curated Weather Knowledge Base documents (research papers, model documentation, etc.) and returns the most relevant passages.\n\n2. **Generation** – The retrieved passages are supplied as context to the **openai/gpt‑oss‑120b** language model (accessed via the Groq API). The model then generates a natural‑language answer that is grounded in the retrieved material rather than relying solely on its internal knowledge.\n\n### Why RAG is used in the Weather Intelligence platform\n- **Domain grounding:** Answers are anchored in the specific weather‑related content of the knowledge base, ensuring terminology, models, and metrics are accurate.\n- **Up‑to‑date information:** New documents can be added to the knowledge base without retraining the language model.\n- **Explainability:** The retrieved passages can be shown to users, allowing them to see the source of the information that informed the answer."
+        }
+    },
+    {
+        "user_query": "What is RAG?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a two‑step technique that combines information retrieval with language‑model generation to produce answers that are grounded in a curated knowledge base.\n\n### 1. Retrieval  \n- The user query is converted into a dense vector (embedding) using the **`all-MiniLM-L6-v2`** embedding model.  \n- The embedding is used to search a **FAISS** vector store that contains the Weather Knowledge Base (research papers, model documentation, etc.).  \n- The most relevant passages are returned as context.\n\n### 2. Generation  \n- The retrieved passages are supplied as context to the **`openai/gpt-oss-120b`** language model (accessed via the Groq API).  \n- The model generates a natural‑language answer that is anchored in the retrieved material rather than relying solely on its internal knowledge.\n\n### Why RAG is used in the Weather Intelligence platform\n- **Domain grounding:** Answers reflect the specific terminology, models, and evaluation metrics documented in the weather knowledge base.  \n- **Up‑to‑date information:** New documents can be added to the knowledge base without retraining the language model.  \n- **Explainability:** The retrieved passages can be shown to users, allowing them to see the source of the information that informed the answer."
+        }
+    },
+    {
+        "user_query": "What is RAG? Explain retrieval and generation.",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a two‑step workflow that combines **information retrieval** with **language‑model generation** so that answers are grounded in a curated knowledge base rather than relying solely on the model’s internal parameters.\n\n---\n\n### 1. Retrieval  \n\n1. **Embedding creation** – The user’s query is transformed into a dense vector using the **`all-MiniLM-L6-v2`** semantic embedding model.  \n2. **Vector store search** – The query embedding is used to search a **FAISS** vector store that contains embeddings of the Weather Knowledge Base documents (research papers, model documentation, etc.).  \n3. **Relevant passages** – The most similar passages are returned as context for the next step.\n\n### 2. Generation  \n\n1. **Context provision** – The retrieved passages are supplied as input context to the language model.  \n2. **Answer generation** – The **`openai/gpt-oss-120b`** model (accessed via the Groq API client) generates a natural‑language answer that is anchored in the retrieved material.\n\n---\n\n### Why RAG is used in the Weather Intelligence platform  \n\n- **Domain grounding:** Answers reflect the specific weather‑related terminology, models, and evaluation metrics stored in the knowledge base.  \n- **Up‑to‑date information:** New documents can be added to the knowledge base without retraining the language model.  \n- **Explainability:** The retrieved passages can be shown to users, allowing them to see the source of the information that informed the answer.  \n\n*All details above are taken directly from the project knowledge; no additional capabilities are assumed.*"
+        }
+    },
+    {
+        "user_query": "What is RAG? Explain retrieval and generation.",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a two‑step workflow that couples **information retrieval** with **language‑model generation** so that answers are grounded in a curated weather knowledge base rather than relying solely on the model’s internal knowledge.\n\n---\n\n### 1. Retrieval  \n\n1. **Embedding creation** – The user’s query is transformed into a dense vector using the **`all-MiniLM-L6-v2`** semantic embedding model.  \n2. **Vector‑store search** – The query embedding is used to search a **FAISS** vector store that holds embeddings of the Weather Knowledge Base documents (research papers, model documentation, etc.).  \n3. **Relevant passages** – The most similar passages are returned as context for the next step.\n\n### 2. Generation  \n\n1. **Context provision** – The retrieved passages are supplied as input context to the language model.  \n2. **Answer generation** – The **`openai/gpt-oss-120b`** model (accessed via the Groq API client) generates a natural‑language answer that is anchored in the retrieved material.\n\n---\n\n### Why RAG is used in the Weather Intelligence platform  \n\n- **Domain grounding:** Answers reflect the specific terminology, models, and evaluation metrics documented in the weather knowledge base.  \n- **Up‑to‑date information:** New documents can be added to the knowledge base without retraining the language model.  \n- **Explainability:** The retrieved passages can be shown to users, allowing them to see the source of the information that informed the answer.\n\n*All details above are taken directly from the project knowledge; no additional capabilities are assumed.*"
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a two‑step workflow that combines information retrieval with language‑model generation so that answers are grounded in a curated weather knowledge base rather than relying solely on the model’s internal parameters.\n\n### 1. Retrieval  \n1. **Embedding creation** – The user query is transformed into a dense vector using the **`all-MiniLM-L6-v2`** semantic embedding model.  \n2. **Vector‑store search** – The query embedding is used to search a **FAISS** vector store that holds embeddings of the Weather Knowledge Base documents (research papers, model documentation, etc.).  \n3. **Relevant passages** – The most similar passages are returned as context for the next step.\n\n### 2. Generation  \n1. **Context provision** – The retrieved passages are supplied as input context to the language model.  \n2. **Answer generation** – The **`openai/gpt-oss-120b`** model (accessed via the Groq API client) generates a natural‑language answer that is anchored in the retrieved material.\n\n### Why RAG is used in the Weather Intelligence platform  \n- **Domain grounding:** Answers reflect the specific weather‑related terminology, models, and evaluation metrics stored in the knowledge base.  \n- **Up‑to‑date information:** New documents can be added to the knowledge base without retraining the language model.  \n- **Explainability:** The retrieved passages can be shown to users, allowing them to see the source of the information that informed the answer."
+        }
+    },
+    {
+        "user_query": "Which machine learning model is used for temperature prediction?",
+        "response": {
+            "answer": "## Machine Learning Model Used for Temperature Prediction\n\nThe deployed Weather Intelligence AI application uses **Random Forest** (specifically, `RandomForestRegressor`) as the machine learning model for predicting temperature."
+        }
+    },
+    {
+        "user_query": "List the exact 13 input features accepted by the deployed Weather Prediction API in API order.",
+        "response": {
+            "answer": "## Exact 13 Input Features for the Weather Prediction API (in API order)\n\n1. **Summary** – encoded weather summary (numeric).  \n2. **Precip Type** – encoded precipitation type (numeric).  \n3. **Apparent Temperature** – apparent temperature in °C.  \n4. **Humidity** – relative humidity (value between 0 and 1).  \n5. **Wind Speed** – wind speed in km/h.  \n6. **Wind Bearing** – wind direction in degrees.  \n7. **Visibility** – visibility value.  \n8. **Cloud Cover** – cloud cover value.  \n9. **Pressure** – atmospheric pressure.  \n10. **Daily Summary** – encoded daily weather summary (numeric).  \n11. **Year** – calendar year.  \n12. **Month** – calendar month.  \n13. **Day** – day of the month."
+        }
+    },
+    {
+        "user_query": "What are the research and deployed evaluation metrics of the RandomForestRegressor?",
+        "response": {
+            "answer": "## Evaluation Metrics for the **RandomForestRegressor**\n\n### 1. Research (offline) Evaluation\n| Metric | Value |\n|--------|-------|\n| **MAE** (Mean Absolute Error) | **1.2231 °C** |\n| **MSE** (Mean Squared Error) | **2.8100** |\n| **RMSE** (Root Mean Squared Error) | **1.6763 °C** |\n| **R²** (Coefficient of Determination) | **96.94 %** |\n\n### 2. Deployed (online) Evaluation\n| Metric | Value |\n|--------|-------|\n| **MAE** (Mean Absolute Error) | **1.2434 °C** |\n| **MSE** (Mean Squared Error) | **3.0012** |\n| **RMSE** (Root Mean Squared Error) | **1.7324 °C** |\n| **R²** (Coefficient of Determination) | **96.73 %** |\n\n*All numbers are taken directly from the project knowledge base; no additional metrics are reported.*"
+        }
+    },
+    {
+        "user_query": "Which machine learning model is used for temperature prediction?",
+        "response": {
+            "answer": "## Machine Learning Model Used for Temperature Prediction  \n\nThe deployed Weather Intelligence AI application uses **Random Forest** (specifically, `RandomForestRegressor`) as the machine‑learning model for predicting temperature."
+        }
+    },
+    {
+        "user_query": "List the exact 13 input features accepted by the deployed Weather Prediction API in API order.",
+        "response": {
+            "answer": "## Exact 13 Input Features for the Weather Prediction API (in API order)\n\n1. **Summary** – encoded weather summary (numeric).  \n2. **Precip Type** – encoded precipitation type (numeric).  \n3. **Apparent Temperature** – apparent temperature in °C.  \n4. **Humidity** – relative humidity (value between 0 and 1).  \n5. **Wind Speed** – wind speed in km/h.  \n6. **Wind Bearing** – wind direction in degrees.  \n7. **Visibility** – visibility value.  \n8. **Cloud Cover** – cloud cover value.  \n9. **Pressure** – atmospheric pressure.  \n10. **Daily Summary** – encoded daily weather summary (numeric).  \n11. **Year** – calendar year.  \n12. **Month** – calendar month.  \n13. **Day** – day of the month."
+        }
+    },
+    {
+        "user_query": "What are the research and deployed evaluation metrics of the RandomForestRegressor?",
+        "response": {
+            "answer": "## Evaluation Metrics for **RandomForestRegressor**\n\n### 1. Research (offline) Evaluation  \n\n| Metric | Value |\n|--------|-------|\n| **MAE** (Mean Absolute Error) | **1.2231 °C** |\n| **MSE** (Mean Squared Error) | **2.8100** |\n| **RMSE** (Root Mean Squared Error) | **1.6763 °C** |\n| **R²** (Coefficient of Determination) | **96.94 %** |\n\n### 2. Deployed (online) Evaluation  \n\n| Metric | Value |\n|--------|-------|\n| **MAE** (Mean Absolute Error) | **1.2434 °C** |\n| **MSE** (Mean Squared Error) | **3.0012** |\n| **RMSE** (Root Mean Squared Error) | **1.7324 °C** |\n| **R²** (Coefficient of Determination) | **96.73 %** |\n\n*All numbers are taken directly from the project knowledge base.*"
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a technique that combines two steps:\n\n1. **Information Retrieval** – The user’s query is transformed into a vector representation (embedding). This vector is used to search a vector store (e.g., FAISS) that contains pre‑indexed documents from a knowledge base. The most relevant passages are retrieved.\n\n2. **Language Generation** – The retrieved passages are supplied as context to a large language model, which then generates a natural‑language answer that is grounded in the retrieved information.\n\nIn the Weather Intelligence project, the **Weather RAG Assistant** uses this workflow: the query is embedded with the **all‑MiniLM‑L6‑v2** model, relevant weather knowledge is fetched from the vector store, and the **openai/gpt‑oss‑120b** model (accessed via the Groq API) produces the final answer. This approach ensures that responses are both up‑to‑date and anchored in the project’s weather knowledge base."
+        }
+    },
+    {
+        "user_query": "What is RAG?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a two‑step architecture that combines:\n\n1. **Information Retrieval** –  \n   - The user’s query is transformed into a vector (embedding) using an embedding model.  \n   - The vector is used to search a vector store (e.g., FAISS) that contains indexed documents from the weather knowledge base.  \n   - The most relevant passages are retrieved as context.\n\n2. **Language Generation** –  \n   - The retrieved passages are supplied to a large language model, which generates a natural‑language answer that is grounded in the retrieved information.\n\n### How RAG is used in the Weather Intelligence project\n\n| Component | Model / Service | Role |\n|-----------|----------------|------|\n| Embedding model | **all‑MiniLM‑L6‑v2** | Creates vector embeddings for documents and queries, enabling similarity search in the FAISS index. |\n| Retrieval store | FAISS (vector store) | Holds the indexed weather knowledge base and returns the top‑k relevant passages. |\n| Generation model | **openai/gpt‑oss‑120b** (accessed via the Groq API) | Consumes the retrieved passages and the original query to produce a grounded, natural‑language response. |\n\nBy coupling retrieval with generation, RAG ensures that answers are **both up‑to‑date (drawn from the curated knowledge base) and fluent (produced by a powerful LLM)**, reducing hallucination and improving factual accuracy for weather‑related queries."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\n**Retrieval‑Augmented Generation (RAG)** is a two‑step architecture that couples **information retrieval** with **language generation** to produce answers that are both grounded in a knowledge base and fluently expressed.\n\n| Step | What happens | Project‑specific components |\n|------|--------------|------------------------------|\n| **1. Retrieval** | The user query is converted into a vector (embedding). This vector is used to search a vector store for the most relevant passages from the weather knowledge base. | • **Embedding model:** `all‑MiniLM‑L6‑v2`  <br>• **Vector store:** FAISS index containing the curated weather documents |\n| **2. Generation** | The retrieved passages are supplied as context to a large language model, which generates the final natural‑language answer. | • **Generation model:** `openai/gpt‑oss‑120b` accessed via the **Groq API** |\n\nBy first retrieving relevant information and then generating a response, RAG reduces hallucination and ensures that answers are anchored in the project’s weather knowledge while still being expressive and coherent."
+        }
+    },
+    {
+        "user_query": "what is the role of humidity in weather prediction",
+        "response": {
+            "answer": "## Role of Humidity in Weather Prediction  \n\n### 1. Scientific background (project knowledge)  \n- **Definition** – Humidity is the amount of water vapour present in the atmosphere.  \n- **Metric used** – *Relative humidity* is expressed as a percentage (or, for the API, as a value between 0 and 1).  \n- **Weather relevance** – High humidity indicates a moist atmosphere and is closely linked to:\n  - **Cloud formation** – Moist air is a prerequisite for condensation and cloud development.  \n  - **Precipitation** – When humidity is high, the likelihood of rain, snow, sleet, etc., increases.  \n\n### 2. How humidity is used in the deployed Weather Prediction system  \n| Aspect | Detail (from project knowledge) |\n|--------|---------------------------------|\n| **Feature in the API** | Humidity is **Feature #4** in the 13‑input vector supplied to the Weather Prediction API. It is provided as a numeric value between 0 and 1. |\n| **Model** | The API’s underlying model is a **RandomForestRegressor** that was trained on historical observations, including humidity as one of the predictors. |\n| **Influence on predictions** | The RandomForest learns statistical relationships between humidity (and the other 12 features) and the target variable (e.g., temperature). Consequently, variations in humidity affect the model’s output in the same way they affect real‑world weather – higher humidity can lead the model to predict cooler apparent temperatures, higher cloud cover, or increased chance of precipitation, depending on the learned patterns. |\n| **Evaluation** | No separate metric for humidity importance is provided in the project knowledge; only overall model metrics (MAE, RMSE, R²) are reported. |\n\n### 3. Summary  \n- **Humidity is a core input variable** for the Weather Prediction API.  \n- It provides the model with information about atmospheric moisture, which is a key driver of cloud formation and precipitation.  \n- The RandomForestRegressor incorporates humidity (along with the other 12 features) to generate its forecasts; the exact quantitative contribution of humidity to any single prediction is not disclosed in the available project knowledge.  \n\n*If you need more detailed model‑specific insights (e.g., feature importance scores), that information is currently unavailable in the project knowledge base.*"
+        }
+    },
+    {
+        "user_query": "$p=\".\\api\\frontend\\research-assistant.html\"\n$s=[IO.File]::ReadAllText((Resolve-Path $p))\n$new=@'\n            const scientificParagraphs = String(scientificKnowledge)\n                .replace(/&#x20;|&#32;|&nbsp;/gi, \" \")\n                .replace(/\\r\\n?/g, \"\\n\")\n                .split(/\\n\\s*\\n/)\n                .map(block => block.split(\"\\n\")\n                    .map(line => line.trim()\n                        .replace(/^#{1,6}\\s*/, \"\")\n                        .replace(/^[-*]\\s+/, \"\")\n                        .replace(/^\\d+[.)]\\s+/, \"\")\n                        .replace(/\\*\\*(.*?)\\*\\*/g, \"$1\")\n                        .replace(/\\*(.*?)\\*/g, \"$1\")\n                        .replace(/`([^`]+)`/g, \"$1\"))\n                    .filter(Boolean).join(\" \"))\n                .filter(Boolean);\n\n            scientificText = scientificParagraphs\n                .map(paragraph => \"<p style='margin:0 0 14px;'>\" +\n                    escapeResearchHTML(paragraph) + \"</p>\")\n                .join(\"\");\n'@\n$pattern='scientificText\\s*=\\s*renderResearchMarkdown\\(\\s*scientificKnowledge\\s*\\);'\nif([regex]::IsMatch($s,$pattern)){\n  $e=[System.Text.RegularExpressions.MatchEvaluator]{param($m) $new}\n  $s=[regex]::Replace($s,$pattern,$e,1)\n  [IO.File]::WriteAllText((Resolve-Path $p),$s,[Text.UTF8Encoding]::new($false))\n  \"UPDATED: Scientific Knowledge paragraph renderer\"\n}else{\"BLOCKED: Assignment not found; no changes made\"}",
+        "response": {
+            "answer": "**What the script does**\n\nThe PowerShell snippet reads the HTML file *research‑assistant.html* located at `.\\api\\frontend\\`.  \nIt then prepares a new JavaScript fragment (`$new`) that transforms the variable `scientificKnowledge` into a series of cleaned‑up paragraphs and assigns the result to `scientificText`.\n\nThe script looks for the exact line  \n\n```javascript\nscientificText = renderResearchMarkdown(scientificKnowledge);\n```  \n\nin the file. If that line is found, it is replaced with the new fragment stored in `$new`. The modified content is written back to the same file using UTF‑8 without a BOM. After a successful replacement the script outputs:\n\n```\nUPDATED: Scientific Knowledge paragraph renderer\n```\n\nIf the target line is not present, the script makes no changes and returns:\n\n```\nBLOCKED: Assignment not found; no changes made\n```\n\nIn short, the script updates the HTML page so that the scientific knowledge is rendered by custom paragraph‑processing code instead of the original `renderResearchMarkdown` call."
+        }
+    },
+    {
+        "user_query": "what is RAG?",
+        "response": {
+            "answer": "## Retrieval‑Augmented Generation (RAG)\n\nRetrieval‑Augmented Generation (RAG) is a two‑step architecture that couples **information retrieval** with **language generation** to produce answers that are both grounded in a knowledge base and expressed fluently.\n\n1. **Retrieval** – The user’s query is transformed into a vector (embedding) using an embedding model. In the Weather Intelligence project the embedding model is **all‑MiniLM‑L6‑v2**. The resulting vector is used to search a FAISS vector store that contains the curated weather knowledge base, and the most relevant passages are returned as context.\n\n2. **Generation** – The retrieved passages are supplied, together with the original query, to a large language model that generates the final response. The generation model used in this project is **openai/gpt‑oss‑120b**, accessed through the Groq API.\n\nBy first retrieving relevant information and then generating a response, RAG helps keep answers factual (reducing hallucination) while still providing natural‑language explanations for weather‑related queries."
+        }
+    },
+    {
+        "user_query": "what is the role of humidity in weather prediction?",
+        "response": {
+            "answer": "## Scientific role of humidity  \n\nHumidity – the amount of water vapour in the air, expressed as relative humidity – is a key driver of atmospheric processes. High humidity indicates a moist environment that promotes condensation, cloud formation, and ultimately precipitation. It also influences how temperature is perceived (e.g., heat index) and can affect the stability of the air column, which in turn shapes weather patterns.\n\n## Humidity in the Weather Prediction model  \n\nIn the deployed Weather Prediction API the model is a **RandomForestRegressor** trained on historical observations. Humidity is **Feature #4** of the 13‑input vector supplied to the model (the other 12 features include temperature, pressure, wind speed, etc.). The RandomForest learns statistical relationships between humidity and the target variables (such as temperature, cloud cover, or precipitation probability). Consequently, variations in the humidity input cause the model to adjust its forecasts in line with the patterns it observed during training—e.g., higher humidity can lead to higher predicted chances of rain or cooler apparent temperatures.\n\n## Summary  \n\n- Humidity provides essential information about atmospheric moisture, which is scientifically linked to cloud development and precipitation.  \n- The system uses humidity as a concrete input (Feature #4) to a RandomForestRegressor that generates the weather forecasts.  \n- No additional humidity‑specific metrics (e.g., satellite‑derived moisture indices) are mentioned in the project knowledge, and detailed feature‑importance scores are unavailable.  \n\nThus, humidity’s role is both a fundamental meteorological factor and a concrete predictor within the implemented machine‑learning model."
+        }
+    },
+    {
+        "user_query": "what is the role of humidity in weather prediction?",
+        "response": {
+            "answer": "## Scientific role of humidity  \n\nHumidity – the amount of water vapour in the air, expressed as relative humidity – is a fundamental driver of atmospheric processes. High humidity indicates a moist environment that promotes condensation, cloud formation, and ultimately precipitation. It also influences perceived temperature (heat index) and can affect atmospheric stability, which shapes the development of weather systems.\n\n## Humidity in the prediction model  \n\nIn the deployed Weather Prediction API the model is a **RandomForestRegressor** that receives a 13‑input feature vector. Humidity is **Feature #4** in that vector, supplied as a numeric value between 0 and 1. The RandomForest learns statistical relationships between humidity (along with the other 12 features such as temperature, pressure, wind speed, etc.) and the target variables (e.g., temperature, cloud cover, precipitation probability). Consequently, higher humidity inputs lead the model to adjust its forecasts in line with the patterns observed during training, such as increasing the predicted chance of rain or modifying temperature forecasts.\n\n## Summary  \n\n- Humidity provides essential information about atmospheric moisture, which is scientifically linked to cloud development and precipitation.  \n- The system uses humidity as a concrete input (Feature #4) to a RandomForestRegressor that generates the weather forecasts.  \n- No additional humidity‑specific metrics (e.g., satellite‑derived moisture indices) or feature‑importance scores are available in the project knowledge.  \n\nThus, humidity serves both as a key meteorological factor and as an explicit predictor within the implemented machine‑learning model."
+        }
+    },
+    {
+        "user_query": "what is the role of humidity in weather prediction?",
+        "response": {
+            "answer": "### Scientific role of humidity  \nHumidity is the amount of water vapour present in the air, expressed as relative humidity (%). High humidity creates a moist atmosphere that promotes condensation, cloud formation, and ultimately precipitation. It also affects how temperature is perceived (e.g., heat index) and can influence atmospheric stability, which shapes the development of weather systems.\n\n### Humidity in the model input vector  \nIn the deployed Weather Prediction API the input to the **RandomForestRegressor** consists of 13 numeric features. Humidity is **Feature #4**, supplied as a value between 0 and 1. The other 12 features include temperature, pressure, wind speed, wind direction, and additional standard meteorological variables, but their full descriptions are not required here.\n\n### Influence on predictions  \nThe RandomForest learns statistical relationships between humidity (along with the other 12 inputs) and the target variables such as temperature, cloud cover, and precipitation probability. Consequently, higher humidity values steer the model toward forecasts that reflect the patterns observed in the training data—e.g., increased chance of rain or cooler apparent temperatures. The project knowledge does not provide feature‑importance scores, so the exact quantitative contribution of humidity is unavailable.\n\n**Summary** – Humidity is both a fundamental meteorological factor that drives cloud and rain processes and a concrete predictor (Feature #4) used by the RandomForestRegressor in the Weather Prediction system. No satellite‑derived moisture indices or additional humidity‑specific metrics are mentioned in the project knowledge."
+        }
+    },
+    {
+        "user_query": "what is the role of humidity in weather prediction?",
+        "response": {
+            "answer": "### Scientific role of humidity  \nHumidity is the amount of water‑vapour in the air, expressed as relative humidity (%). A moist atmosphere promotes condensation, cloud formation, and ultimately precipitation. It also modifies how temperature is perceived (heat index) and can affect atmospheric stability, influencing the development of weather systems.\n\n### How humidity is used in the Weather Prediction model  \nThe deployed Weather Prediction API employs a **RandomForestRegressor** that receives a 13‑input feature vector. Humidity is **Feature #4** in that vector (scaled between 0 and 1). The other 12 inputs include temperature, pressure, wind speed, wind direction, and additional standard meteorological variables.\n\n### Influence on the model’s forecasts  \nDuring training the RandomForest learns statistical relationships between humidity (together with the other 12 features) and target variables such as temperature, cloud cover, and precipitation probability. Consequently, higher humidity values steer the model toward forecasts that reflect the patterns observed in the historical data—e.g., an increased chance of rain or cooler apparent temperatures. Quantitative feature‑importance scores are not provided in the project knowledge.\n\n**Summary** – Humidity is both a fundamental meteorological factor that drives cloud and rain processes and a concrete predictor (Feature #4) used by the RandomForestRegressor in the Weather Prediction system. No additional humidity‑specific metrics (such as satellite‑derived moisture indices) are mentioned in the available project knowledge."
+        }
     }
 ]

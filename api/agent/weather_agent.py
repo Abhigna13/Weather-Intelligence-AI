@@ -1,4 +1,4 @@
-import sys
+﻿import sys
 from pathlib import Path
 import requests
 
@@ -17,9 +17,10 @@ if str(PROJECT_ROOT) not in sys.path:
 # IMPORT RAG COMPONENTS
 # ============================================================
 
-from api.rag.rag_assistant import (
-    retrieve_context,
-    generate_llm_answer
+from api.rag.langchain_rag import (
+    load_rag_components,
+    retrieve_context as retrieve_semantic_context,
+    generate_answer as generate_semantic_answer
 )
 
 
@@ -231,36 +232,6 @@ def research_weather(query):
 
 
     # --------------------------------------------------------
-    # DIRECT PROJECT MODEL ANSWER
-    # --------------------------------------------------------
-
-    model_keywords = [
-        "which machine learning model",
-        "what machine learning model",
-        "which model is used",
-        "what model is used",
-        "model used for temperature prediction",
-        "temperature prediction model",
-        "model for temperature prediction"
-    ]
-
-    if any(
-        keyword in query_lower
-        for keyword in model_keywords
-    ):
-
-        return {
-            "answer": (
-                "The primary machine learning model used for "
-                "temperature prediction in the deployed Weather "
-                "Intelligence AI application is RandomForestRegressor."
-            ),
-            "source": "Project Knowledge Base",
-            "model": "RandomForestRegressor"
-        }
-
-
-    # --------------------------------------------------------
     # DIRECT MEMORY RECALL
     # --------------------------------------------------------
 
@@ -350,16 +321,21 @@ def research_weather(query):
 
 
     # --------------------------------------------------------
-    # RAG RETRIEVAL
+    # --------------------------------------------------------
+    # SEMANTIC RAG RETRIEVAL + GROQ
     # --------------------------------------------------------
 
-    context = retrieve_context(
+    embedding_model, index, chunks, metadata, llm = load_rag_components()
+
+    context = retrieve_semantic_context(
         query,
+        embedding_model,
+        index,
+        chunks,
         top_k=3
     )
 
     if not context:
-
         return {
             "answer": (
                 "No relevant information was found in the "
@@ -367,57 +343,32 @@ def research_weather(query):
             )
         }
 
-
     # --------------------------------------------------------
     # COMBINE RAG + MEMORY
     # --------------------------------------------------------
 
-    memory_text = ""
+    context_with_memory = list(context)
 
     if recent_memory:
-
-        memory_text = (
-            "\n\nPrevious Agent Interactions:\n"
-        )
+        memory_text = "\n\nPrevious Agent Interactions:\n"
 
         for item in recent_memory:
-
             memory_text += (
-                f"User: "
-                f"{item.get('user_query', '')}\n"
-                f"Agent: "
-                f"{item.get('response', '')}\n\n"
+                f"User: {item.get('user_query', '')}\n"
+                f"Agent: {item.get('response', '')}\n\n"
             )
 
-
-    context_with_memory = list(
-        context
-    )
-
-    if memory_text:
-
-        context_with_memory.append(
-            memory_text
-        )
-
+        context_with_memory.append(memory_text)
 
     # --------------------------------------------------------
-    # GENERATE LLM ANSWER
+    # GENERATE GROQ ANSWER
     # --------------------------------------------------------
 
-    answer = generate_llm_answer(
+    answer = generate_semantic_answer(
         query,
-        context_with_memory
+        context_with_memory,
+        llm
     )
-
-    if answer is None:
-
-        return {
-            "answer": (
-                "Unable to generate an answer using the local LLM."
-            )
-        }
-
 
     return {
         "answer": answer
@@ -526,7 +477,7 @@ def run_weather_agent(
 
 
         # ----------------------------------------------------
-        # TOOL 1 — PREDICTION
+        # TOOL 1 â€” PREDICTION
         # ----------------------------------------------------
 
         print(
@@ -576,7 +527,7 @@ def run_weather_agent(
 
 
         # ----------------------------------------------------
-        # TOOL 2 — RESEARCH
+        # TOOL 2 â€” RESEARCH
         # ----------------------------------------------------
 
         print(
@@ -653,7 +604,7 @@ def run_weather_agent(
 
 
         print(
-            "\n✓ Multi-tool interaction "
+            "\nâœ“ Multi-tool interaction "
             "saved to agent memory."
         )
 
@@ -720,7 +671,7 @@ def run_weather_agent(
 
 
         print(
-            "\n✓ Prediction interaction "
+            "\nâœ“ Prediction interaction "
             "saved to agent memory."
         )
 
@@ -766,7 +717,7 @@ def run_weather_agent(
 
 
     print(
-        "\n✓ Research interaction "
+        "\nâœ“ Research interaction "
         "saved to agent memory."
     )
 

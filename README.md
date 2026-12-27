@@ -73,41 +73,40 @@ Weather-Intelligence-AI/
 │
 ├── api/
 │   ├── agent/
+│   ├── data/
+│   ├── docs/
+│   ├── documents/
 │   ├── eda/
 │   ├── feature_engineering/
+│   ├── frontend/
+│   ├── genai/
+│   ├── mcp/
 │   ├── models/
+│   ├── notebooks/
 │   ├── preprocessing/
 │   ├── rag/
-│   ├── fastapi_app.py
+│   ├── satellite/
+│   ├── vector_store/
+│   ├── xai/
 │   ├── app.py
-│   └── model_loader.py
+│   ├── fastapi_app.py
+│   ├── model_loader.py
+│   ├── research_assistant.py
+│   └── streamlit_app.py
 │
 ├── data/
 ├── datasets/
-│   ├── raw/
-│   └── processed/
 ├── docs/
 ├── models/
-│   ├── ml/
-│   ├── deep_learning/
-│   └── time_series/
 ├── notebooks/
 ├── reports/
-│   ├── eda/
-│   ├── results/
-│   ├── satellite/
-│   └── xai/
 ├── satellite/
-│   ├── dataset/
-│   └── images/
 ├── src/
 ├── ui/
 ├── Dockerfile
 ├── .dockerignore
-├── requirements.txt
-└── prediction_history.json
+└── requirements.txt
 ```
-
 ---
 
 ## 📸 Screenshots
@@ -148,7 +147,7 @@ The evaluated Machine Learning models produced the following results:
 | Random Forest | 1.2231 | 1.6763 | 0.9694 |
 | Gradient Boosting | 2.3307 | 2.9207 | 0.9070 |
 
-The Random Forest model achieved an **R² score of approximately 96.94%** among the evaluated Machine Learning models.
+The Random Forest model achieved an **R² score of 0.9694 (approximately 96.94%)** among the evaluated Machine Learning models.
 
 ---
 
@@ -209,25 +208,32 @@ reports/xai/
 
 ## 🤖 RAG Weather Research Assistant
 
-The project uses a Retrieval-Augmented Generation pipeline to answer weather-related research questions.
+The platform integrates Retrieval-Augmented Generation (RAG) with semantic knowledge retrieval to answer weather-related research questions.
+
+### RAG Architecture
 
 ```text
 Weather Knowledge Base
         ↓
 Text Chunking
         ↓
-TF-IDF Vectorization
+TF-IDF / Semantic Retrieval
         ↓
 FAISS Vector Store
         ↓
 Relevant Context Retrieval
         ↓
-Llama 3.2 Local LLM
+LLM Response Generation
         ↓
-Weather Answer
+Weather Research Answer with Sources
 ```
 
-The RAG system retrieves relevant weather knowledge before generating an answer using the local **Llama 3.2** model.
+### LLM Integrations
+
+- **Groq:** Used by the LangChain-based RAG workflow.
+- **Llama 3.2 3B via Ollama:** Integrated in the Streamlit weather research assistant.
+
+The system retrieves relevant knowledge before generating research responses.
 
 ---
 
@@ -242,13 +248,13 @@ User Query
     ↓
 AI Agent
     ↓
-Query Classifier
+Weather Prediction System
     ↓
-FastAPI Prediction API
+Trained ML Model
     ↓
-Weather AI Model
+Predicted Weather Result
     ↓
-Temperature Prediction
+Response to User
 ```
 
 ### 📚 Knowledge Route
@@ -262,7 +268,9 @@ RAG Knowledge Base
     ↓
 FAISS Retrieval
     ↓
-Llama 3.2
+Relevant Context
+    ↓
+Response Generation
     ↓
 Generated Answer
 ```
@@ -271,85 +279,120 @@ Generated Answer
 
 ## 🚀 FastAPI Endpoints
 
+The application provides REST API endpoints for weather prediction, model information, analytics, and AI-powered research assistance.
+
 | Method | Endpoint | Purpose |
-|--------|----------|---------|
+|---|---|---|
 | GET | `/` | API information |
 | GET | `/health` | Health check |
-| POST | `/predict` | Weather prediction |
+| GET | `/model-info` | Model information |
+| GET | `/model-performance` | Model performance metrics |
+| GET | `/analytics-data` | Weather analytics data |
+| GET | `/prediction-history` | Prediction history |
+| POST | `/predict` | Weather temperature prediction |
+| POST | `/research` | Weather research assistant |
+| POST | `/research-langchain` | LangChain-based RAG research |
+| POST | `/research-langgraph` | LangGraph research workflow |
+| POST | `/research-full` | Full weather research workflow |
+| POST | `/analytical-weather` | Analytical weather workflow |
+
+### Web Application Routes
+
+| Endpoint | Purpose |
+|---|---|
+| `/app` | Weather dashboard |
+| `/analytics` | Analytics dashboard |
+| `/model-performance-page` | Model performance page |
+| `/prediction-history-page` | Prediction history page |
+| `/research-assistant` | Weather research assistant |
+
+---
+
+## 🌐 Web Application
+
+The Weather Intelligence AI platform uses FastAPI to serve its web interface and backend services.
+
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** FastAPI
+- **Static Files:** Served from `api/frontend/`
+- **Frontend Mount:** `/frontend`
+
+### Application Pages
+
+| Page | URL |
+|---|---|
+| Weather Dashboard | `/app` |
+| Analytics Dashboard | `/analytics` |
+| Model Performance | `/model-performance-page` |
+| Prediction History | `/prediction-history-page` |
+| Weather Research Assistant | `/research-assistant` |
 
 ---
 
 ## ⚙️ Installation & Setup
 
-Follow these steps to run the project locally.
-
-### 1️⃣ Clone the Repository
+### 1. Clone the Repository
 
 ```powershell
 git clone https://github.com/Abhigna13/Weather-Intelligence-AI.git
-```
-
-### 2️⃣ Navigate to the Project Folder
-
-```powershell
 cd Weather-Intelligence-AI
 ```
 
-### 3️⃣ Create Virtual Environment
+### 2. Create and Activate Virtual Environment
 
 ```powershell
 python -m venv venv
-```
-
-### 4️⃣ Activate Virtual Environment
-
-```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-### 5️⃣ Install Dependencies
+### 3. Install Dependencies
 
 ```powershell
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 6️⃣ Start FastAPI Server
+### 4. Start the Main FastAPI Application
 
 ```powershell
-python -m uvicorn api.fastapi_app:app --reload --port 8001
+python -m uvicorn api.app:app --host 127.0.0.1 --port 8000
 ```
 
-### 7️⃣ Open FastAPI Documentation
+- Dashboard: http://127.0.0.1:8000/app
+- API Documentation: http://127.0.0.1:8000/docs
+- Research Assistant: http://127.0.0.1:8000/research-assistant
 
-```text
-http://127.0.0.1:8001/docs
-```
+### 5. Start the Separate Prediction API
 
-### 8️⃣ Start Streamlit Interface
-
-Open another terminal and run:
+Open another terminal:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
-python -m streamlit run api\app.py
+python -m uvicorn api.fastapi_app:app --host 127.0.0.1 --port 8001
 ```
 
-### 9️⃣ Open Streamlit Application
+### 6. Start the Streamlit Prediction Interface
 
-```text
-http://localhost:8501
-```
-
-### 🔟 Run Weather AI Agent
+Open a third terminal:
 
 ```powershell
-python api\agent\weather_agent.py
+.\venv\Scripts\Activate.ps1
+python -m streamlit run api/streamlit_app.py
 ```
 
-### 1️⃣1️⃣ Run RAG Weather Assistant
+Open: http://localhost:8501
+
+### 7. Optional Standalone Components
+
+Weather AI Agent:
 
 ```powershell
-python api\rag\rag_assistant.py
+python api/agent/weather_agent.py
+```
+
+RAG Assistant:
+
+```powershell
+python api/rag/rag_assistant.py
 ```
 
 ---

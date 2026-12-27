@@ -113,7 +113,7 @@ if st.button("🔍 Ask Weather AI", type="primary"):
 
                 if answer:
 
-                    st.success(answer)
+                    st.markdown(answer, unsafe_allow_html=False)
 
                 else:
 

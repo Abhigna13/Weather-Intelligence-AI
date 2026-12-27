@@ -1,4 +1,4 @@
-﻿WEATHER INTELLIGENCE KNOWLEDGE BASE
+WEATHER INTELLIGENCE KNOWLEDGE BASE
 
 1. WEATHER PREDICTION
 Weather prediction uses historical and current meteorological observations to estimate future atmospheric conditions. Important weather variables include temperature, humidity, atmospheric pressure, wind speed, wind direction, precipitation, visibility, and cloud conditions.
@@ -83,9 +83,24 @@ The Weather Intelligence and Climate Decision Support Platform uses
 RandomForestRegressor as the primary machine learning model for
 temperature prediction in the deployed Weather Prediction API.
 
-The deployed Weather Prediction API accepts 13 weather parameters
-as input for temperature prediction.
+The deployed Weather Prediction API accepts 13 weather parameters as input for temperature prediction.
 
+EXACT 13 WEATHER PREDICTION INPUT FEATURES (single API input schema):
+1. Summary - encoded weather summary.
+2. Precip Type - encoded precipitation type.
+3. Apparent Temperature - apparent temperature in Celsius.
+4. Humidity - relative humidity between 0 and 1.
+5. Wind Speed - wind speed in km/h.
+6. Wind Bearing - wind direction in degrees.
+7. Visibility - visibility value.
+8. Cloud Cover - cloud cover value.
+9. Pressure - atmospheric pressure.
+10. Daily Summary - encoded daily weather summary.
+11. Year - calendar year.
+12. Month - calendar month.
+13. Day - day of the month.
+
+These 13 numeric values are mapped in this exact order by the weather prediction tool to the named fields expected by the FastAPI /predict endpoint. Summary, Precip Type, and Daily Summary are encoded numeric inputs.
 The Random Forest model was selected as the best performing machine
 learning model in the project's ML model comparison.
 
@@ -109,8 +124,16 @@ weather prediction tool.
 
 The AI Agent also contains a Weather Research Tool that retrieves
 relevant information from the Weather Knowledge Base and uses the
-local Llama 3.2 model to generate research answers.
+Groq-hosted openai/gpt-oss-120b model to generate research answers.
 
 Therefore, when a user asks which model is being used for temperature
 prediction in the deployed Weather Intelligence AI application, the
 primary model is RandomForestRegressor.
+
+26. PROJECT RAG LANGUAGE MODEL CONFIGURATION
+
+The Weather Research Assistant uses Retrieval-Augmented Generation (RAG).
+The configured language model for generating research answers is openai/gpt-oss-120b.
+The model is accessed through the Groq API client.
+The semantic embedding model used for document retrieval is all-MiniLM-L6-v2.
+These are two separate models: all-MiniLM-L6-v2 creates embeddings for FAISS retrieval, while openai/gpt-oss-120b generates the final natural-language answer.

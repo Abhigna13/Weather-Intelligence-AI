@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # AGENT-DRIVEN ANALYTICAL WORKFLOW
 # WEATHER + SCIENTIFIC KNOWLEDGE + SATELLITE INTEGRATION
 # ============================================================
@@ -95,7 +95,7 @@ def scientific_research_node(
         )
 
         print(
-            "✓ Scientific knowledge retrieval completed."
+            "âœ“ Scientific knowledge retrieval completed."
         )
 
     except Exception as exc:
@@ -106,7 +106,7 @@ def scientific_research_node(
         )
 
         print(
-            f"⚠ Scientific retrieval failed: {exc}"
+            f"âš  Scientific retrieval failed: {exc}"
         )
 
     return {
@@ -190,7 +190,7 @@ def weather_prediction_node(
     except Exception as exc:
 
         print(
-            f"⚠ MCP prediction failed: {exc}"
+            f"âš  MCP prediction failed: {exc}"
         )
 
         return {
@@ -220,7 +220,7 @@ def weather_prediction_node(
     ):
 
         print(
-            "⚠ MCP returned an unexpected response."
+            "âš  MCP returned an unexpected response."
         )
 
         return {
@@ -244,7 +244,7 @@ def weather_prediction_node(
     ):
 
         print(
-            "⚠ MCP prediction returned an error."
+            "âš  MCP prediction returned an error."
         )
 
         return {
@@ -275,7 +275,7 @@ def weather_prediction_node(
     ):
 
         print(
-            "⚠ MCP response does not contain "
+            "âš  MCP response does not contain "
             "a prediction object."
         )
 
@@ -326,18 +326,18 @@ def weather_prediction_node(
     if predicted_temperature is not None:
 
         print(
-            "✓ MCP weather prediction completed."
+            "âœ“ MCP weather prediction completed."
         )
 
         print(
-            f"✓ Predicted temperature: "
+            f"âœ“ Predicted temperature: "
             f"{predicted_temperature:.2f} °C"
         )
 
     else:
 
         print(
-            "⚠ MCP prediction completed, "
+            "âš  MCP prediction completed, "
             "but temperature is unavailable."
         )
 
@@ -378,7 +378,7 @@ def satellite_analysis_node(
     if not SATELLITE_RESULT_FILE.exists():
 
         print(
-            "⚠ Satellite analysis result file not found."
+            "âš  Satellite analysis result file not found."
         )
 
         return {
@@ -416,7 +416,7 @@ def satellite_analysis_node(
     except Exception as exc:
 
         print(
-            f"⚠ Could not load satellite result: {exc}"
+            f"âš  Could not load satellite result: {exc}"
         )
 
         return {
@@ -557,11 +557,11 @@ def satellite_analysis_node(
 
 
     print(
-        "✓ Satellite analysis result loaded."
+        "âœ“ Satellite analysis result loaded."
     )
 
     print(
-        f"✓ Satellite classification: "
+        f"âœ“ Satellite classification: "
         f"{classification}"
     )
 
@@ -569,7 +569,7 @@ def satellite_analysis_node(
     if confidence is not None:
 
         print(
-            f"✓ Satellite confidence: "
+            f"âœ“ Satellite confidence: "
             f"{confidence}"
         )
 
@@ -678,7 +678,7 @@ def integrated_analysis_node(
         f"temperature of {temperature_text}.\n\n"
 
         "Satellite Cloud Analysis:\n"
-        f"The remote-sensing workflow classified the "
+        f"The satellite proof-of-concept workflow classified the "
         f"observed satellite cloud condition as "
         f"{satellite_classification}.\n\n"
 
@@ -764,11 +764,11 @@ def integrated_analysis_node(
 
 
     print(
-        "✓ Integrated analysis saved."
+        "âœ“ Integrated analysis saved."
     )
 
     print(
-        f"✓ Output file: {OUTPUT_FILE}"
+        f"âœ“ Output file: {OUTPUT_FILE}"
     )
 
 

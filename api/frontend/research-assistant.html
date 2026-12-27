@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -3554,7 +3554,7 @@
             <div class="research-hero-content">
 
                 <div class="research-hero-icon">
-                    �
+                    &#129504;
                 </div>
 
                 <div>
@@ -3590,7 +3590,7 @@
                 <div class="research-card-title">
 
                     <div class="research-card-icon">
-                        🔎
+                        🔍
                     </div>
 
                     <div>
@@ -3739,7 +3739,7 @@
                 >
 
                     <span>
-                        �
+                        &#129504;
                     </span>
 
                     <span>
@@ -3808,7 +3808,7 @@
                     <div class="research-result-title">
 
                         <div class="research-result-title-icon">
-                            💡
+                            🧠
                         </div>
 
                         <strong>
@@ -4209,7 +4209,9 @@
          JAVASCRIPT
     ============================================================ -->
 
-   <script>
+
+
+<script>
 
     /* ============================================================
        API
@@ -4287,7 +4289,7 @@
             } else {
 
                 button.innerHTML = `
-                    <span>🧠</span>
+                    <span>&#129504;</span>
                     <span>Ask Weather AI</span>
                     <span>→</span>
                 `;
@@ -4347,6 +4349,7 @@
         }
 
         return String(value)
+            .replace(/&(?:amp;)?#(?:x20|32);|&(?:amp;)?nbsp;/gi, " ")
             .replace(/&/g, "&amp;")
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
@@ -4356,6 +4359,99 @@
     }
 
 
+    /* ============================================================
+       SAFE MARKDOWN RENDERER
+    ============================================================ */
+
+    function renderResearchMarkdown(value) {
+        if (value === null || value === undefined) return "";
+
+        const source = String(value)
+            .replace(/&lt;br\s*\/?&gt;/gi, "\n")
+            .replace(/<br\s*\/?>/gi, "\n")
+            .replace(/&(?:amp;)?#(?:x20|32);|&(?:amp;)?nbsp;/gi, " ")
+            .replace(/\r\n?/g, "\n")
+            .replace(/\\([|*_#-])/g, "$1");
+
+        const lines = source.split("\n");
+        let html = "";
+        let inList = false;
+
+        function inline(text) {
+            let safe = escapeResearchHTML(text);
+
+            safe = safe.replace(/\*\*`([^`]+)`\*\*/g, "<strong>$1</strong>");
+            safe = safe.replace(/`([^`]+)`/g, "$1");
+            safe = safe.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+            safe = safe.replace(/\*(.+?)\*/g, "<em>$1</em>");
+
+            return safe;
+        }
+        function closeList() {
+            if (inList) {
+                html += "</ul>";
+                inList = false;
+            }
+        }
+
+        function cells(line) {
+            const value = line.trim();
+            return (value.includes("|") ? value.replace(/^\|/, "").replace(/\|$/, "").split("|") : value.split(/\t+/)).map(x => x.trim());
+        }
+
+        function separator(line) {
+            return /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$/.test(line) || /^\s*:?-{3,}:?\s+/.test(line);
+        }
+
+        for (let i = 0; i < lines.length; i++) {
+            const line = lines[i].trim();
+            if (!line) { closeList(); continue; }
+
+            if ((line.includes("|") || line.includes("\\|") || line.includes("\t")) && i + 1 < lines.length && (separator(lines[i + 1]) || lines[i + 1].includes("\t") || lines[i + 1].includes("\\|"))) {
+                closeList();
+                const headers = cells(line);
+                html += "<div class='research-table-wrapper'><table class='research-markdown-table'><thead><tr>";
+                headers.forEach(h => html += "<th>" + inline(h) + "</th>");
+                html += "</tr></thead><tbody>";
+                i += 2;
+
+                while (i < lines.length && lines[i].trim() && (lines[i].includes("|") || lines[i].includes("\t"))) {
+                    const row = cells(lines[i]);
+                    html += "<tr>";
+                    headers.forEach((h, j) => html += "<td>" + inline(row[j] || "") + "</td>");
+                    html += "</tr>";
+                    i++;
+                }
+
+                html += "</tbody></table></div>";
+                i--;
+                continue;
+            }
+
+            if (/^---\s*RETRIEVED PROJECT KNOWLEDGE\s*---$/i.test(line)) { closeList(); html += "<hr><h3>RETRIEVED PROJECT KNOWLEDGE</h3>"; continue; }
+            const heading = line.match(/^(#{1,6})\s+(.+)$/);
+            const bullet = line.match(/^[-*]\s+(.+)$/);
+            const numbered = line.match(/^\d+[.)]\s+(.+)$/);
+
+            if (heading) {
+                closeList();
+                const n = heading[1].length;
+                html += "<h" + n + ">" + inline(heading[2]) + "</h" + n + ">";
+            } else if (/^(---|\*\*\*|___)$/.test(line)) {
+                closeList();
+                html += "<hr>";
+            } else if (bullet || numbered) {
+                if (!inList) { html += "<ul>"; inList = true; }
+                html += "<li>" + inline((bullet || numbered)[1]) + "</li>";
+            } else {
+                closeList();
+                html += "<p>" + inline(line) + "</p>";
+            }
+        }
+
+        closeList();
+        return html;
+    }
     /* ============================================================
        GET 13 PREDICTION VALUES
     ============================================================ */
@@ -4615,22 +4711,63 @@
             "AI AGENT • RESEARCH";
 
 
-        if (
-            typeof agentResult.answer === "string"
-        ) {
 
-            answerText.textContent =
-                agentResult.answer;
+/* ========================================================
+   NORMAL RESEARCH RESPONSE
+======================================================== */
 
-        } else {
+const answer =
+    typeof agentResult === "string"
+        ? agentResult
+        : agentResult?.answer;
 
-            answerText.textContent =
-                "The research response was not returned correctly.";
+const sources =
+    Array.isArray(agentResult?.sources)
+        ? agentResult.sources
+        : [];
 
-        }
+answerSource.textContent = "AI GENERATED RESPONSE";
+
+if (typeof answer !== "string" || !answer.trim()) {
+    answerText.textContent =
+        "The research response was not returned correctly.";
+    return;
+}
+
+answerText.innerHTML =
+    "<strong>Answer:</strong><br>" +
+    renderResearchMarkdown(answer.trim());
+
+const sourceHeading = document.createElement("div");
+sourceHeading.textContent = "Source:";
+sourceHeading.style.fontWeight = "600";
+sourceHeading.style.marginTop = "16px";
+
+answerText.appendChild(sourceHeading);
+
+if (sources.length > 0) {
+    const sourceList = document.createElement("ul");
+
+    sources.forEach(item => {
+        const li = document.createElement("li");
+
+        li.textContent = [
+            item.source,
+            item.section
+        ].filter(Boolean).join(" — ");
+
+        sourceList.appendChild(li);
+    });
+
+    answerText.appendChild(sourceList);
+} else {
+    const noSource = document.createElement("p");
+    noSource.textContent =
+        "No source metadata was returned by the knowledge base.";
+    answerText.appendChild(noSource);
+}
 
     }
-
 
     /* ============================================================
        SHOW ANALYTICAL RESULT
@@ -4804,11 +4941,26 @@
             typeof scientificKnowledge === "string"
         ) {
 
-            scientificText =
-                escapeResearchHTML(
-                    scientificKnowledge
-                )
-                .replace(/\n/g, "<br>");
+            const scientificParagraphs = String(scientificKnowledge)
+                .replace(/&(?:amp;)?#(?:x20|32);|&(?:amp;)?nbsp;/gi, " ")
+                .replace(/---\s*RETRIEVED PROJECT KNOWLEDGE\s*---[\s\S]*/i, "")
+                .replace(/\r\n?/g, "\n")
+                .split(/\n\s*\n/)
+                .map(block => block.split("\n")
+                    .map(line => line.trim()
+                        .replace(/^#{1,6}\s*/, "")
+                        .replace(/^[-*]\s+/, "")
+                        .replace(/^\d+[.)]\s+/, "")
+                        .replace(/\*\*(.*?)\*\*/g, "$1")
+                        .replace(/\*(.*?)\*/g, "$1")
+                        .replace(/`([^`]+)`/g, "$1"))
+                    .filter(Boolean).join(" "))
+                .filter(Boolean);
+
+            scientificText = scientificParagraphs
+                .map(paragraph => "<p style='margin:0 0 10px;'>" +
+                    escapeResearchHTML(paragraph) + "</p>")
+                .join("");
 
         } else {
 
@@ -4824,37 +4976,38 @@
 
         let integratedText = "";
 
-        if (
-            typeof integratedAnalysis === "string"
-        ) {
-
-            integratedText =
-                escapeResearchHTML(
-                    integratedAnalysis
-                )
-                .replace(/\n/g, "<br>");
-
-        } else if (
-            integratedAnalysis
-        ) {
-
-            integratedText =
-                escapeResearchHTML(
-                    JSON.stringify(
-                        integratedAnalysis,
-                        null,
-                        2
-                    )
-                )
-                .replace(/\n/g, "<br>");
-
-        } else {
-
-            integratedText =
-                "Integrated interpretation was not returned.";
-
+        function normalizeIntegratedText(value) {
+            return String(value)
+                .replace(/&(?:amp;)?#(?:x20|32);|&(?:amp;)?nbsp;/gi, " ")
+                .replace(/&(?:amp;)?#(?:x5c|92);|&(?:amp;)?bsol;/gi, "")
+                .replace(/\\+(?:r\\n|n|r)/g, "\n")
+                .replace(/\\+/g, "\n")
+                .replace(/\r\n?/g, "\n")
+                .replace(/[ \t]*\n[ \t]*/g, "\n")
+                .replace(/\n{3,}/g, "\n\n")
+                .trim();
         }
 
+        function renderIntegratedText(value) {
+            return escapeResearchHTML(normalizeIntegratedText(value))
+                .replace(/\n/g, "<br>");
+        }
+
+        if (typeof integratedAnalysis === "string") {
+            integratedText = renderIntegratedText(integratedAnalysis);
+        } else if (integratedAnalysis) {
+            integratedText = renderIntegratedText(
+                JSON.stringify(integratedAnalysis, null, 2)
+            );
+        } else {
+            integratedText = "Integrated interpretation was not returned.";
+        }
+
+
+        // Final cleanup for escaped separators in integrated interpretation.
+        integratedText = integratedText
+            .replace(/\\+/g, "<br>")
+            .replace(/(?:&amp;){0,5}#(?:x5c|92);/gi, "");
 
         /* ========================================================
            TEMPERATURE
@@ -5062,6 +5215,12 @@
 
         `;
 
+        // Final display normalization for encoded spaces and stray separators.
+        answerText.innerHTML = answerText.innerHTML
+            .replace(/(?:&amp;)*#(?:x0*20|0*32);|(?:&amp;)*nbsp;/gi, " ")
+            .replace(/(?:&amp;)*#(?:x5c|92);|(?:&amp;)*bsol;/gi, "")
+            .replace(/\\+/g, "<br>");
+
     }
 
 
@@ -5257,8 +5416,7 @@
 
 
             const response =
-                await fetch(
-                    RESEARCH_ENDPOINT,
+                await fetch(`${window.location.origin}/research-langchain`,
                     {
 
                         method: "POST",
@@ -5689,7 +5847,6 @@
     );
 
 </script>
-
 </body>
 
 </html>
