@@ -16,3 +16,4 @@ matplotlib
 prophet
 plotly
 python-dotenv
+sentence-transformers
